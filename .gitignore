@@ -1,0 +1,52 @@
+# =============================================================
+# .gitignore — estoque-api
+# O que está aqui NUNCA entra no repositório Git.
+# =============================================================
+
+# --- Variáveis de ambiente (NUNCA commitar) ---
+.env
+.env.local
+.env.*.local
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Ambientes virtuais ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Pytest e cobertura ---
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# --- Mypy (verificação de tipos) ---
+.mypy_cache/
+
+# --- IDEs e editores ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Sistema operacional ---
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+# (os arquivos docker-compose e Dockerfile SÃO commitados)
+
+# --- Logs ---
+*.log
+logs/

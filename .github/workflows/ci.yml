@@ -1,0 +1,24 @@
+# =============================================================
+# GitHub Actions — CI Pipeline
+# Arquivo: .github/workflows/ci.yml
+#
+# Será configurado completamente na Etapa 8 — Docker e CI/CD.
+# Por enquanto serve como placeholder para o pipeline.
+# =============================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Configuração completa na Etapa 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder
+        run: echo "Pipeline será configurado na Etapa 8"

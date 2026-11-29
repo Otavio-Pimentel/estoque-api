@@ -1,0 +1,23 @@
+# =============================================================
+# docker-compose.yml — estoque-api
+# Será implementado completamente na Etapa 8 — Docker e CI/CD.
+# =============================================================
+
+version: "3.9"
+
+services:
+  # Será configurado na Etapa 8
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+
+  api:
+    build: .
+    # Configuração completa na Etapa 8
+    depends_on:
+      - db

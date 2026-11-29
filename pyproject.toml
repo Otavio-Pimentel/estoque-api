@@ -1,0 +1,64 @@
+[project]
+name = "estoque-api"
+version = "0.1.0"
+description = "Sistema Profissional de Gerenciamento de Estoque — Projeto de Portfólio"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.dependencies]
+# --- Framework Web ---
+fastapi = ">=0.115.0"
+uvicorn = { version = ">=0.30.0", extras = ["standard"] }
+
+# --- Banco de dados ---
+sqlalchemy = ">=2.0.0"
+alembic = ">=1.13.0"
+psycopg2-binary = ">=2.9.0"      # Driver PostgreSQL para SQLAlchemy (síncrono)
+
+# --- Validação e configuração ---
+pydantic = ">=2.0.0"
+pydantic-settings = ">=2.0.0"    # Lê variáveis de ambiente com tipagem
+
+# --- Autenticação e segurança ---
+python-jose = { version = ">=3.3.0", extras = ["cryptography"] }  # JWT
+passlib = { version = ">=1.7.4", extras = ["bcrypt"] }             # Hash de senha
+
+# --- Utilitários ---
+python-multipart = ">=0.0.9"     # Necessário para formulários no FastAPI
+
+[project.optional-dependencies]
+dev = [
+    # --- Testes ---
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",         # Cobertura de testes
+    "httpx>=0.27.0",             # Cliente HTTP para testes do FastAPI (TestClient)
+
+    # --- Qualidade de código ---
+    "ruff>=0.4.0",               # Linter e formatter (substitui flake8 + black)
+    "mypy>=1.10.0",              # Verificação estática de tipos
+
+    # --- Tipos para bibliotecas externas ---
+    "types-passlib>=1.7.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]  # pycodestyle, pyflakes, isort, pyupgrade
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+# As variáveis de ambiente de teste serão definidas em conftest.py ou via .env.test
