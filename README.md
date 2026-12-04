@@ -55,7 +55,7 @@ pip install -e ".[dev]"
 
 ## Status do Projeto
 
-🚧 Em desenvolvimento ativo — Etapa 2 de 9
+🚧 Em desenvolvimento ativo — Etapa 4 de 9
 
 ---
 
