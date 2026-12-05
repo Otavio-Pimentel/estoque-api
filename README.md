@@ -1,70 +1,167 @@
-# estoque-api
+# Estoque API
 
-> Sistema Profissional de Gerenciamento de Estoque — Projeto de Portfólio
+API RESTful para gerenciamento de estoque, desenvolvida com Python, FastAPI e PostgreSQL.
 
-## Descrição
+O projeto tem como objetivo construir uma solução organizada, segura e escalável para controle de produtos, fornecedores, movimentações de estoque, pedidos e usuários.
 
-API RESTful desenvolvida em Python com FastAPI para controle de estoque, movimentações, pedidos e usuários com controle de acesso por papéis (RBAC).
-
-Desenvolvido com foco em qualidade de código, segurança, testabilidade e boas práticas de engenharia de software.
-
----
+**Status:** Em desenvolvimento.
 
 ## Tecnologias
 
-- **Python 3.12+**
-- **FastAPI** — framework web moderno e de alta performance
-- **PostgreSQL** — banco de dados relacional
-- **SQLAlchemy 2** — ORM com suporte a queries tipadas
-- **Alembic** — migrations de banco de dados
-- **Pydantic v2** — validação de dados e configuração
-- **JWT** — autenticação stateless
-- **bcrypt** — hash seguro de senhas
-- **pytest** — testes automatizados
-- **Docker + Docker Compose** — ambiente reproduzível
-- **GitHub Actions** — integração contínua (CI)
+- **Python 3.12+** — linguagem principal.
+- **FastAPI** — framework para construção da API.
+- **PostgreSQL 16** — banco de dados relacional.
+- **SQLAlchemy 2** — ORM e mapeamento das entidades.
+- **Alembic** — controle de versões e migrações do banco.
+- **Pydantic v2** — validação de dados e configurações.
+- **JWT** — base para autenticação.
+- **Docker e Docker Compose** — ambiente de desenvolvimento.
+- **Pytest** — ferramenta prevista para testes automatizados.
 
----
+## Arquitetura
 
-## Como executar (instruções completas serão adicionadas na Etapa 9)
+O projeto utiliza uma organização em camadas para separar responsabilidades e facilitar manutenção, testes e evolução.
+
+```text
+estoque-api/
+├── .github/
+├── alembic/
+│   └── versions/
+├── app/
+│   ├── core/
+│   ├── database/
+│   ├── dependencies/
+│   ├── models/
+│   ├── repositories/
+│   ├── routes/
+│   ├── schemas/
+│   ├── services/
+│   └── main.py
+├── scripts/
+├── tests/
+├── .env.example
+├── .gitignore
+├── alembic.ini
+├── docker-compose.yml
+├── Dockerfile
+├── pyproject.toml
+└── README.md
+```
+
+### Organização das camadas
+
+| Diretório | Responsabilidade |
+|---|---|
+| `core/` | Configurações, segurança e exceções |
+| `database/` | Conexão e sessões do banco |
+| `dependencies/` | Dependências compartilhadas |
+| `models/` | Modelos e relacionamentos do banco |
+| `repositories/` | Acesso e persistência de dados |
+| `routes/` | Organização dos endpoints |
+| `schemas/` | Validação e estrutura dos dados |
+| `services/` | Regras de negócio |
+| `alembic/` | Migrações do banco |
+| `scripts/` | Scripts auxiliares |
+| `tests/` | Testes automatizados |
+
+## Entidades do sistema
+
+A modelagem inicial do banco contempla:
+
+- **Users:** usuários e seus níveis de acesso.
+- **Products:** produtos e informações de estoque.
+- **Categories:** categorias de produtos.
+- **Suppliers:** fornecedores.
+- **Stock Movements:** registros de entradas, saídas e ajustes.
+- **Orders:** pedidos de saída.
+- **Order Items:** itens associados aos pedidos.
+
+## Configuração do ambiente
 
 ### Pré-requisitos
 
-- Python 3.12+
-- Docker e Docker Compose
-- Git
+- Python 3.12 ou superior.
+- Docker Desktop com Docker Compose.
+- Git.
 
-### Instalação
+### 1. Clonar o repositório
 
-```bash
-# Clone o repositório
-git clone <url-do-repositorio>
+```cmd
+git clone https://github.com/Otavio-Pimentel/estoque-api.git
 cd estoque-api
-
-# Copie e configure as variáveis de ambiente
-cp .env.example .env
-# Edite o .env com suas credenciais locais
-
-# Crie o ambiente virtual e instale as dependências
-python -m venv .venv
-source .venv/Scripts/activate   # Windows (bash)
-pip install -e ".[dev]"
 ```
 
----
+### 2. Criar o ambiente virtual
 
-## Status do Projeto
+```cmd
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+```
 
-🚧 Em desenvolvimento ativo — Etapa 2 de 9
+### 3. Instalar as dependências
 
----
+```cmd
+python -m pip install --upgrade pip
+pip install -e .
+```
 
-## Estrutura
+### 4. Configurar as variáveis de ambiente
 
-Documentação da estrutura e arquitetura disponível em `docs/` (a ser criada).
+```cmd
+copy .env.example .env
+```
 
----
+Edite o arquivo `.env` e configure os valores necessários para seu ambiente local.
+
+Não compartilhe esse arquivo nem publique suas credenciais.
+
+### 5. Iniciar o PostgreSQL
+
+```cmd
+docker compose up -d db
+```
+
+### 6. Aplicar as migrações
+
+```cmd
+python -m alembic -c alembic.ini upgrade head
+```
+
+Para verificar a versão aplicada:
+
+```cmd
+python -m alembic -c alembic.ini current
+```
+
+## Desenvolvimento
+
+O projeto está sendo desenvolvido em etapas, priorizando a estruturação da aplicação, integridade dos dados, segurança e qualidade do código.
+
+Etapas planejadas:
+
+1. Planejamento e definição dos requisitos.
+2. Estrutura inicial do projeto.
+3. Modelagem e configuração do banco de dados.
+4. Implementação do backend e das regras de negócio.
+5. Autenticação e autorização.
+6. Testes automatizados.
+7. Desenvolvimento do frontend.
+8. Docker, integração contínua e implantação.
+9. Documentação final.
+
+## Segurança
+
+O projeto considera práticas de segurança desde sua estruturação, incluindo:
+
+- Armazenamento de configurações sensíveis em variáveis de ambiente.
+- Proteção de credenciais.
+- Controle de acesso por papéis.
+- Validação de dados.
+- Integridade transacional nas operações de estoque.
+- Preservação do histórico de movimentações.
+
+Os mecanismos de segurança serão implementados e validados ao longo do desenvolvimento.
 
 ## Licença
 
-Projeto de portfólio educacional. Sem licença de uso comercial definida.
+Projeto educacional e de portfólio. Ainda não possui uma licença de uso comercial definida.
